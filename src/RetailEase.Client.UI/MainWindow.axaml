@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:RetailEase.Client.UI.ViewModels"
+        xmlns:models="clr-namespace:RetailEase.Client.UI.Models"
+        x:Class="RetailEase.Client.UI.Views.MainWindow"
+        Title="RetailEase - POS"
+        Width="1100" Height="720"
+        WindowStartupLocation="CenterScreen">
+
+	<Design.DataContext>
+		<vm:MainViewModel/>
+	</Design.DataContext>
+
+	<Window.DataContext>
+		<vm:MainViewModel/>
+	</Window.DataContext>
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="260"/>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="360"/>
+		</Grid.ColumnDefinitions>
+
+		<!-- Sidebar -->
+		<StackPanel Grid.Column="0" Background="#FF2B2F3A" Padding="16">
+			<TextBlock Text="RetailEase" FontSize="24" Foreground="White" FontWeight="Bold"/>
+			<Separator Margin="0,12"/>
+			<Button Content="Products" Margin="0,6" Command="{Binding RefreshProductsCommand}"/>
+			<Button Content="Clear Cart" Margin="0,6" Command="{Binding ClearCartCommand}"/>
+
+			<StackPanel VerticalAlignment="Bottom" Margin="0,20,0,0">
+				<TextBlock Text="Operator:" Foreground="White"/>
+				<TextBlock Text="Demo User" Foreground="White" FontWeight="Bold"/>
+			</StackPanel>
+		</StackPanel>
+
+		<!-- Product list -->
+		<ScrollViewer Grid.Column="1" Padding="12">
+			<ItemsControl ItemsSource="{Binding Products}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<WrapPanel Orientation="Horizontal"/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="models:Product">
+						<Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Margin="8" Width="220">
+							<StackPanel Padding="8">
+								<TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
+								<TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="11" Margin="0,4"/>
+								<TextBlock Text="{Binding Price, StringFormat='{}{0:C}'}" FontWeight="Bold" Margin="0,8"/>
+								<Button Content="Add to Cart"
+                                        Command="{Binding $parent[Window].DataContext.AddToCartCommand}"
+                                        CommandParameter="{Binding}"/>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+
+		<!-- Right: Cart / Checkout -->
+		<Border Grid.Column="2" Background="White" Padding="12" BorderBrush="#EEE" BorderThickness="1">
+			<StackPanel>
+				<TextBlock Text="Cart" FontSize="18" FontWeight="Bold" Margin="0,0,0,8"/>
+
+				<ItemsControl ItemsSource="{Binding CartItems}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<DockPanel Margin="0,6">
+								<TextBlock Text="{Binding Product.Name}" DockPanel.Dock="Left" Width="180"/>
+								<TextBlock Text="{Binding Quantity}" HorizontalAlignment="Center" Width="40"/>
+								<Button Content="Remove"
+                                        Command="{Binding $parent[Window].DataContext.RemoveFromCartCommand}"
+                                        CommandParameter="{Binding}" Width="70"/>
+							</DockPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+
+				<Separator Margin="0,8"/>
+				<TextBlock Text="{Binding CartTotalText}" FontSize="16" FontWeight="Bold" Margin="0,8"/>
+
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+					<Button Content="Checkout" Command="{Binding CheckoutCommand}" Width="120" Margin="8"/>
+				</StackPanel>
+			</StackPanel>
+		</Border>
+
+	</Grid>
+</Window>

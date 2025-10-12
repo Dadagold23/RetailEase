@@ -1,0 +1,13 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:Avalonia.Themes.Fluent;assembly=Avalonia.Themes.Fluent"
+             xmlns:ui="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls"
+             x:Class="RetailEase.Client.UI.App">
+
+	<Application.Styles>
+		<themes:FluentTheme RequestedThemeVariant="Default"/>
+		<!-- Optionally include system controls, icons, etc. -->
+		<StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.axaml"/>
+	</Application.Styles>
+
+</Application>
